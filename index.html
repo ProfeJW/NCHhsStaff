@@ -213,6 +213,42 @@ footer{border-top:1px solid var(--line);color:var(--gray);font-size:13px;
 .sres mark{background:var(--gold-soft);color:var(--ink);font-weight:600;padding:0 1px}
 .sres .none{padding:16px;color:var(--gray);font-size:14px}
 @media (max-width:560px){.sres{max-height:60vh}.search input{font-size:16px}}
+
+/* Find a Person - script in person-finder.js, data read from directory.html */
+.pf{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 16px}
+.pf h2{font-size:22px;font-weight:800;margin:0 0 8px}
+.pf-more{font-size:13.5px;color:var(--gray);margin:8px 0 0}
+.pf-in{width:100%;font-family:inherit;font-size:17px;color:var(--ink);background:#fff;
+  border:2px solid var(--ink);border-radius:8px;padding:12px 16px}
+.pf-in:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.pf-hint{color:var(--gray);font-size:13.5px;margin:8px 0 0}
+.pf-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:14px;margin-top:16px}
+.pf-res:empty{display:none}
+.pf-card{border:1px solid var(--line);border-top:4px solid var(--red);border-radius:8px;
+  padding:14px 16px;background:#fff;min-width:0}
+.pf-card h3{font-size:24px;font-weight:800;line-height:1.05}
+.pf-card .nick{color:var(--gray);font-family:'Barlow',sans-serif;font-weight:400;font-size:14px;
+  text-transform:none;letter-spacing:0}
+.pf-title{font-weight:600;margin:3px 0 8px;overflow-wrap:anywhere}
+.pf-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pf-tags span{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12.5px;
+  letter-spacing:.08em;text-transform:uppercase;background:var(--gold-soft);color:var(--ink);
+  border-radius:3px;padding:2px 8px}
+.pf-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}
+.pf-kv dt{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--gray);padding-top:2px}
+.pf-kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.pf-kv .ext{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;color:var(--red-deep)}
+.pf-kv .none{color:var(--gray);font-style:italic}
+.pf-copy{font:inherit;font-size:12px;margin-left:6px;border:1px solid var(--line);background:#fff;
+  border-radius:4px;padding:1px 7px;cursor:pointer;color:var(--ink)}
+.pf-copy:hover{background:var(--gold-soft)}
+.pf-sec{margin-top:10px;border-top:1px dotted var(--line);padding-top:8px;font-size:14.5px}
+.pf-sec b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--red-deep);margin-bottom:2px}
+.pf-sec ul{margin:0;padding-left:18px}
+.pf-sec li{padding:1px 0}
+.pf-empty{color:var(--gray);margin:0;grid-column:1/-1}
 </style></head>
 <body>
 <header class="top">
@@ -246,6 +282,15 @@ footer{border-top:1px solid var(--line);color:var(--gray);font-size:13px;
     <button type="button" class="clr" id="sclr" aria-label="Clear search">&times;</button>
   </form>
   <div class="sres" id="sres" role="listbox" aria-label="Search results"></div>
+</div>
+
+<div class="pf" id="find">
+  <h2>Find a Person</h2>
+  <input type="search" id="pfq" class="pf-in" data-src="directory.html" autocomplete="off"
+         aria-label="Find a person by name, nickname, job, room or extension"
+         placeholder="Name, nickname, job, room or extension &mdash; e.g. Nutter, nurse, 10013">
+  <div class="pf-res" id="pfres" aria-live="polite"></div>
+  <p class="pf-more">Everything here comes from the <a href="directory.html">Directory</a>.</p>
 </div>
 
 <div class="due" id="gradesdue" hidden>
@@ -963,5 +1008,6 @@ footer{border-top:1px solid var(--line);color:var(--gray);font-size:13px;
   box.hidden=false;
 })();
 </script>
+<script src="person-finder.js"></script>
 </body>
 </html>
